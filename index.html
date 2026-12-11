@@ -94,11 +94,7 @@ const ctx = canvas.getContext("2d");
 
 const image = new Image();
 
-/*
-    IMPORTANT:
-    The image you uploaded to GitHub
-    must be named applejack.jpg
-*/
+
 image.src = "applejack.jpg";
 
 
@@ -110,23 +106,9 @@ let mouse = {
 };
 
 
-/*
-    DOT SIZE
-
-    Smaller number = more dots = more detail.
-
-    4  -> VERY detailed
-    5  -> detailed
-    6  -> balanced
-    8  -> fewer dots
-*/
-
 const DOT_STEP = 5;
 
 
-/*
-    Resize canvas
-*/
 
 function resize() {
 
@@ -137,9 +119,7 @@ function resize() {
 }
 
 
-/*
-    Create dot-art from image
-*/
+
 
 function createParticles() {
 
@@ -209,18 +189,12 @@ function createParticles() {
         (canvas.width - width) / 2;
 
 
-    /*
-        Move the image slightly downward
-        because we have the title above it.
-    */
-
+   
     const startY =
         (canvas.height - height) / 2 + 40;
 
 
-    /*
-        Read every few pixels
-    */
+    
 
     for (
         let y = 0;
@@ -251,23 +225,14 @@ function createParticles() {
             const a = pixels[index + 3];
 
 
-            /*
-                Ignore transparent pixels
-            */
+         
 
             if (a < 100) {
                 continue;
             }
 
 
-            /*
-                Ignore the white background
-                of your uploaded image.
-
-                This is what makes the Applejack
-                appear as dots instead of a
-                giant white square.
-            */
+        
 
             if (
                 r > 242 &&
@@ -311,9 +276,6 @@ function createParticles() {
 }
 
 
-/*
-    Animation
-*/
 
 function animate() {
 
@@ -330,10 +292,7 @@ function animate() {
 
     particles.forEach(p => {
 
-        /*
-            Slowly move each particle
-            toward its correct position.
-        */
+   
 
         const dx =
             p.targetX - p.x;
@@ -354,9 +313,7 @@ function animate() {
         p.y += p.vy;
 
 
-        /*
-            Mouse interaction
-        */
+      
 
         const mx =
             p.x - mouse.x;
@@ -391,10 +348,7 @@ function animate() {
         }
 
 
-        /*
-            Draw dot
-        */
-
+       
         ctx.beginPath();
 
         ctx.arc(
@@ -417,10 +371,6 @@ function animate() {
 }
 
 
-/*
-    Mouse
-*/
-
 window.addEventListener(
     "mousemove",
     e => {
@@ -432,9 +382,6 @@ window.addEventListener(
 );
 
 
-/*
-    Touchscreen
-*/
 
 window.addEventListener(
     "touchmove",
@@ -461,9 +408,7 @@ window.addEventListener(
 );
 
 
-/*
-    Start
-*/
+
 
 image.onload = () => {
 
